@@ -3,5 +3,19 @@ data.json
 *.bad*.json
 *.tmp
 
+# Python caches and local tooling
 __pycache__/
+*.py[cod]
 .ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+
+# OS metadata
+.DS_Store
+Thumbs.db
