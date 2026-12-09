@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [1.1.0] - 2026-12-09
+## [1.2.0] - 2026-12-09
 
 ### Added
 - **One-off due dates:** add `@today`, `@tomorrow`/`@tmrw`, weekdays (`@fri`), relative offsets (`@+3d`, `@+2w`), or calendar dates (`@2026-12-20`, `@12-20`) when adding or renaming (`@-` clears). Shows subtle `today` and overdue (`2d late`) indicators and sorts dated tasks earliest-first within each priority tier.
@@ -28,11 +28,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Guarded `clip()` against zero/negative available widths and clamped `place()` so the top drag bar stays reachable on oversized or changed monitor layouts.
 - Guarded `next_due()` and `log_row()` against Windows CRT `localtime` timestamp edge cases.
 
+## [1.1.0] - 2026-11-24
+
+### Changed
+- Bounded the done log to the newest 500 entries so the log and `data.json` stay compact.
+- Pixel-measured text layout with a right-aligned tab stop so emoji and CJK titles keep the box border aligned.
+
 ## [1.0.0] - 2026-11-24
 
 ### Added
 - Initial release of `desktop-todo`: single-file, stdlib-only Windows desktop TUI to-do list (`todo.pyw`).
-- Colour-coded priorities (`P0`–`P9`), daily/weekly/monthly repeating tasks, lingering done countdown, and bounded 500-entry done log.
-- Pixel-measured box alignment for emoji and CJK text.
+- Colour-coded priorities (`P0`–`P9`), daily/weekly/monthly repeating tasks, lingering done countdown, and done log.
 - `dark`, `amber`, and `green` themes, adjustable font size and width, always-on-top, and optional start at login.
 - Plain JSON storage with atomic replacement and backup-aside on corrupt files.
